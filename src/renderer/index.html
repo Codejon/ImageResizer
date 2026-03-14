@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="sv">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ImageResizer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <p class="eyebrow">Desktop utility</p>
+        <h1>ImageResizer</h1>
+        <p class="intro">
+          Ladda in en bild, välj målstorlek och exportera en ny fil för webb,
+          kampanjsidor eller CMS-komponenter.
+        </p>
+
+        <button id="selectImageButton" class="primary-button">Välj bild</button>
+
+        <dl class="meta-grid">
+          <div>
+            <dt>Fil</dt>
+            <dd id="fileName">Ingen vald fil</dd>
+          </div>
+          <div>
+            <dt>Originalstorlek</dt>
+            <dd id="originalDimensions">-</dd>
+          </div>
+          <div>
+            <dt>Format</dt>
+            <dd id="originalFormat">-</dd>
+          </div>
+          <div>
+            <dt>Filstorlek</dt>
+            <dd id="originalFileSize">-</dd>
+          </div>
+        </dl>
+      </aside>
+
+      <main class="main-panel">
+        <section class="panel hero-panel">
+          <div>
+            <p class="eyebrow">Förhandsvisning</p>
+            <h2>Skala upp eller ned</h2>
+          </div>
+          <div class="preview-frame">
+            <img id="previewImage" alt="Förhandsvisning av vald bild" />
+            <div id="previewPlaceholder" class="preview-placeholder">
+              Ingen bild vald ännu
+            </div>
+          </div>
+        </section>
+
+        <section class="panel controls-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Export</p>
+              <h2>Mått och format</h2>
+            </div>
+            <p id="statusText" class="status-text">Välj en bild för att börja.</p>
+          </div>
+
+          <div class="controls-grid">
+            <label>
+              Bredd (px)
+              <input id="widthInput" type="number" min="1" placeholder="t.ex. 1200" />
+            </label>
+
+            <label>
+              Höjd (px)
+              <input id="heightInput" type="number" min="1" placeholder="t.ex. 630" />
+            </label>
+
+            <label>
+              Anpassning
+              <select id="fitSelect">
+                <option value="inside">Behåll inom ramar</option>
+                <option value="cover">Fyll och beskär</option>
+                <option value="contain">Contain med bakgrund</option>
+                <option value="fill">Tvinga exakt storlek</option>
+              </select>
+            </label>
+
+            <label>
+              Exportformat
+              <select id="formatSelect">
+                <option value="jpg">JPG</option>
+                <option value="png">PNG</option>
+                <option value="webp">WebP</option>
+                <option value="avif">AVIF</option>
+              </select>
+            </label>
+
+            <label class="suffix-field">
+              Filsuffix
+              <input id="suffixInput" type="text" value="-resized" />
+            </label>
+          </div>
+
+          <div class="preset-row">
+            <button class="preset-button" data-width="1200" data-height="630">Facebook 1200x630</button>
+            <button class="preset-button" data-width="1080" data-height="1080">Instagram 1080x1080</button>
+            <button class="preset-button" data-width="1920" data-height="1080">Hero 1920x1080</button>
+            <button class="preset-button" data-width="800" data-height="800">Thumbnail 800x800</button>
+          </div>
+
+          <button id="saveImageButton" class="primary-button" disabled>Exportera bild</button>
+        </section>
+      </main>
+    </div>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

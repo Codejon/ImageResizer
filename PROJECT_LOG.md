@@ -1,0 +1,17 @@
+# Project Log
+
+## 2026-03-14
+
+- Initierade nytt desktopprojekt for `ImageResizer`.
+- Valde Electron + Sharp for en fristaende Windows-applikation.
+- Skapade grundlaggande UI for val av bild, malstorlek, presets och export.
+- Lade till projektfiler for Git, GitHub och paketering.
+- Skapade minnes- och TODO-dokument for att kunna fortsatta mellan sessioner.
+- Installerade Node-beroenden och initierade lokalt Git-repo.
+
+## Nasta kandidater
+
+- Lagga till batch-resize for flera bilder samtidigt.
+- Lagga till presets per kanal/webbplats i separat konfigurationsfil.
+- Visa uppskattad filstorlek innan export.
+- Lagra senaste anvanda installningar lokalt.

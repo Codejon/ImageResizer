@@ -1,0 +1,40 @@
+{
+  "name": "image-resizer",
+  "version": "0.1.0",
+  "description": "Standalone Windows desktop app for resizing images for different websites.",
+  "main": "src/main.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "build": "electron-builder --win nsis",
+    "pack": "electron-builder --dir",
+    "lint": "echo \"No linting configured yet\""
+  },
+  "build": {
+    "appId": "com.codexproject.imageresizer",
+    "productName": "ImageResizer",
+    "directories": {
+      "buildResources": "assets",
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        "nsis"
+      ]
+    }
+  },
+  "dependencies": {
+    "sharp": "^0.34.2"
+  },
+  "devDependencies": {
+    "electron": "^35.1.4",
+    "electron-builder": "^26.0.12"
+  }
+}

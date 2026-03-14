@@ -1,0 +1,6 @@
+const { contextBridge, ipcRenderer } = require('electron');
+
+contextBridge.exposeInMainWorld('imageResizerApi', {
+  openImage: () => ipcRenderer.invoke('dialog:openImage'),
+  saveImage: (payload) => ipcRenderer.invoke('dialog:saveImage', payload)
+});
