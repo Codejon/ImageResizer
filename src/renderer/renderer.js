@@ -222,7 +222,7 @@ function handleDragOver(event) {
 }
 
 function handleDragLeave(event) {
-  if (!dropZone.contains(event.relatedTarget)) {
+  if (!event.relatedTarget || !dropZone.contains(event.relatedTarget)) {
     setDragState(false);
   }
 }
@@ -232,12 +232,23 @@ async function handleDrop(event) {
   setDragState(false);
 
   const file = event.dataTransfer?.files?.[0];
-  if (!file?.path) {
+  if (!file) {
     setStatus('Ingen fil hittades i drag-and-drop.');
     return;
   }
 
-  await loadImageFromPath(file.path);
+  try {
+    const filePath = window.imageResizerApi.getDroppedFilePath(file);
+    if (!filePath) {
+      setStatus('Kunde inte läsa filvägen för den tappade bilden.');
+      return;
+    }
+
+    await loadImageFromPath(filePath);
+  } catch (error) {
+    console.error(error);
+    setStatus('Drag-and-drop misslyckades.');
+  }
 }
 
 document.querySelectorAll('.preset-button').forEach((button) => {
