@@ -16,7 +16,7 @@
 - [ ] Visa fler metadata for inlast bild
 - [ ] Stod for drag and drop
 - [ ] Lagra senaste anvanda exportinstallningar
-- [ ] Exportera flera ikonstorlekar i ett steg, inklusive multi-size `.ico`
+- [x] Exportera flera ikonstorlekar i ett steg, inklusive multi-size `.ico`
 
 ## Kvalitet
 
@@ -24,4 +24,3 @@
 - [ ] Lagga till felhantering for ogiltiga filer
 - [ ] Lagga till ikon och branding for Windows-bygge
 - [ ] Lagga till CI for bygg och release
-

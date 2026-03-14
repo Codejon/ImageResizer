@@ -10,6 +10,7 @@
 - Installerade Node-beroenden och initierade lokalt Git-repo.
 - Lade till ikonexport med kvadratisk storlek och default 512x512.
 - Lade till riktig `.ico`-export for Windows-ikoner.
+- Lade till batch-export av ikonpaket med flera storlekar och valfri multi-size `.ico`.
 
 ## Nasta kandidater
 

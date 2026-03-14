@@ -12,10 +12,15 @@ const suffixInput = document.getElementById('suffixInput');
 const iconSizeInput = document.getElementById('iconSizeInput');
 const iconFormatSelect = document.getElementById('iconFormatSelect');
 const iconSuffixInput = document.getElementById('iconSuffixInput');
+const iconSetSizesInput = document.getElementById('iconSetSizesInput');
+const iconSetFormatSelect = document.getElementById('iconSetFormatSelect');
+const iconSetSuffixInput = document.getElementById('iconSetSuffixInput');
+const includeIcoCheckbox = document.getElementById('includeIcoCheckbox');
 const previewImage = document.getElementById('previewImage');
 const previewPlaceholder = document.getElementById('previewPlaceholder');
 const statusText = document.getElementById('statusText');
 const saveIconButton = document.getElementById('saveIconButton');
+const saveIconSetButton = document.getElementById('saveIconSetButton');
 const fileName = document.getElementById('fileName');
 const originalDimensions = document.getElementById('originalDimensions');
 const originalFormat = document.getElementById('originalFormat');
@@ -50,6 +55,7 @@ function updateSelection(image) {
     previewPlaceholder.style.display = 'grid';
     saveImageButton.disabled = true;
     saveIconButton.disabled = true;
+    saveIconSetButton.disabled = true;
     setStatus('Välj en bild för att börja.');
     return;
   }
@@ -65,6 +71,7 @@ function updateSelection(image) {
   heightInput.value = image.height;
   saveImageButton.disabled = false;
   saveIconButton.disabled = false;
+  saveIconSetButton.disabled = false;
   setStatus('Justerar du storleken kan du exportera direkt till en ny fil.');
 }
 
@@ -143,6 +150,38 @@ async function handleSaveIcon() {
   }
 }
 
+async function handleSaveIconSet() {
+  if (!state.selectedImage) {
+    return;
+  }
+
+  const payload = {
+    sourcePath: state.selectedImage.filePath,
+    iconSizes: iconSetSizesInput.value,
+    outputFormat: iconSetFormatSelect.value,
+    suffix: iconSetSuffixInput.value || '-icon-set',
+    includeIco: includeIcoCheckbox.checked
+  };
+
+  try {
+    setStatus('Exporterar ikonpaket...');
+    saveIconSetButton.disabled = true;
+
+    const result = await window.imageResizerApi.saveIconSet(payload);
+    if (result) {
+      const icoLabel = result.icoPath ? ' och ICO' : '';
+      setStatus(`Ikonpaket klart: ${result.sizes.join(', ')} px (${result.count} filer${icoLabel})`);
+    } else {
+      setStatus('Ikonpaket avbröts.');
+    }
+  } catch (error) {
+    console.error(error);
+    setStatus('Ikonpaket misslyckades. Kontrollera storlekslistan.');
+  } finally {
+    saveIconSetButton.disabled = false;
+  }
+}
+
 document.querySelectorAll('.preset-button').forEach((button) => {
   if (button.classList.contains('icon-preset-button')) {
     return;
@@ -165,5 +204,6 @@ document.querySelectorAll('.icon-preset-button').forEach((button) => {
 selectImageButton.addEventListener('click', handleOpenImage);
 saveImageButton.addEventListener('click', handleSaveImage);
 saveIconButton.addEventListener('click', handleSaveIcon);
+saveIconSetButton.addEventListener('click', handleSaveIconSet);
 
 updateSelection(null);

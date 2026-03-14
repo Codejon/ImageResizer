@@ -9,6 +9,7 @@ ImageResizer ar en fristaende Windows-applikation for att skala bilder upp eller
 - Exportera till flera webbvanliga format
 - Skapa kvadratiska ikoner i flera storlekar, med standard 512x512
 - Exportera ikoner som PNG, ICO, WebP, JPG eller AVIF
+- Exportera ikonpaket i flera storlekar i ett steg
 - Erbjuda presets for vanliga kanalformat som hero, social och thumbnails
 - Kunna paketeras som fristaende Windows-app
 
@@ -16,6 +17,7 @@ ImageResizer ar en fristaende Windows-applikation for att skala bilder upp eller
 
 - Electron: desktopskal for Windows
 - Sharp: bildskalning och export
+- png-to-ico: bygger multi-size `.ico` fran PNG-bufferar
 - Enkel HTML/CSS/JavaScript i renderer for snabb start och lag komplexitet
 - Electron Builder: paketering till Windows-installation
 

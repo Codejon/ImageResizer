@@ -147,7 +147,53 @@
             <button class="preset-button icon-preset-button" data-size="1024">1024 x 1024</button>
           </div>
 
-          <button id="saveIconButton" class="primary-button" disabled>Exportera ikon</button>
+          <div class="button-row">
+            <button id="saveIconButton" class="primary-button" disabled>Exportera ikon</button>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="panel-heading compact-heading">
+            <div>
+              <p class="eyebrow">Ikonpaket</p>
+              <h2>Flera storlekar i ett steg</h2>
+            </div>
+            <p class="status-text">Skapar filer i vald mapp och kan inkludera en multi-size ICO.</p>
+          </div>
+
+          <div class="controls-grid icon-grid">
+            <label class="suffix-field">
+              Storlekar (px)
+              <textarea id="iconSetSizesInput" rows="3">16, 32, 48, 64, 128, 256, 512</textarea>
+            </label>
+
+            <label>
+              Filformat for ikonfiler
+              <select id="iconSetFormatSelect">
+                <option value="png">PNG</option>
+                <option value="webp">WebP</option>
+                <option value="jpg">JPG</option>
+                <option value="avif">AVIF</option>
+              </select>
+            </label>
+
+            <label>
+              Inkludera `.ico`
+              <span class="checkbox-row">
+                <input id="includeIcoCheckbox" type="checkbox" checked />
+                <span>Skapa en samlad Windows-ikon i samma export.</span>
+              </span>
+            </label>
+
+            <label class="suffix-field">
+              Paket-suffix
+              <input id="iconSetSuffixInput" type="text" value="-icon-set" />
+            </label>
+          </div>
+
+          <div class="button-row">
+            <button id="saveIconSetButton" class="secondary-button" disabled>Exportera ikonpaket</button>
+          </div>
         </section>
       </main>
     </div>

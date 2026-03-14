@@ -22,6 +22,7 @@ Detta dokument samlar beslut och arbetskontext mellan sessioner.
 - Fokus i forsta versionen ar en-bildsflode: valj bild -> ange storlek -> exportera.
 - Ikonexport ar ett separat flode i samma vy med standardstorlek 512x512 px.
 - Ikonexport stodjer aven `.ico` for Windows-appikoner.
+- Ikonpaket kan exporteras i flera storlekar till vald mapp och inkludera en samlad `.ico`.
 
 ## Arbetsregler
 
