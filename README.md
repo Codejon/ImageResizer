@@ -5,6 +5,7 @@ ImageResizer ar en fristaende Windows-applikation for att skala bilder upp eller
 ## Mal
 
 - Ladda in en lokal bildfil
+- Lasa in bilder via drag-and-drop direkt i forhandsvisningen
 - Ange ny bredd och/eller hojd i pixlar
 - Exportera till flera webbvanliga format
 - Skapa kvadratiska ikoner i flera storlekar, med standard 512x512
@@ -43,21 +44,13 @@ src/
 
 ## GitHub
 
-Projektet ar forberett for Git och GitHub med:
+Projektet ar publicerat pa GitHub:
 
-- `.gitignore`
-- `README.md`
-- `LICENSE`
-- `.github/ISSUE_TEMPLATE`
-- `.github/pull_request_template.md`
+- Repo: `https://github.com/Codejon/ImageResizer`
+- Branch: `main`
 
-For att koppla projektet till ett GitHub-repo:
+## Anvandning
 
-```bash
-git init
-git add .
-git commit -m "Initial project setup"
-gh repo create ImageResizer --public --source . --remote origin --push
-```
-
-Om `gh` inte ar installerat eller autentiserat behover det goras separat. I denna arbetsmiljo ar projektet bara forberett lokalt.
+- Klicka pa `Välj bild` for att oppna en fil manuellt.
+- Eller dra och slapp en bild direkt i forhandsvisningsytan.
+- Anvand resize-, ikon- eller ikonpaket-sektionen beroende pa exporttyp.

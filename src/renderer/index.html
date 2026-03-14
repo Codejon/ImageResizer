@@ -44,10 +44,15 @@
             <p class="eyebrow">Förhandsvisning</p>
             <h2>Skala upp eller ned</h2>
           </div>
-          <div class="preview-frame">
+          <div id="dropZone" class="preview-frame">
             <img id="previewImage" alt="Förhandsvisning av vald bild" />
             <div id="previewPlaceholder" class="preview-placeholder">
-              Ingen bild vald ännu
+              <strong>Ingen bild vald ännu</strong>
+              <span>Dra och släpp en bild här eller välj fil manuellt.</span>
+            </div>
+            <div id="dropOverlay" class="drop-overlay" aria-hidden="true">
+              <strong>Släpp bilden här</strong>
+              <span>PNG, JPG, WebP, GIF, TIFF eller AVIF</span>
             </div>
           </div>
         </section>
@@ -58,7 +63,7 @@
               <p class="eyebrow">Export</p>
               <h2>Mått och format</h2>
             </div>
-            <p id="statusText" class="status-text">Välj en bild för att börja.</p>
+            <p id="statusText" class="status-text">Välj en bild eller släpp den i förhandsvisningen.</p>
           </div>
 
           <div class="controls-grid">

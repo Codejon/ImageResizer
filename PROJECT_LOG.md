@@ -11,6 +11,8 @@
 - Lade till ikonexport med kvadratisk storlek och default 512x512.
 - Lade till riktig `.ico`-export for Windows-ikoner.
 - Lade till batch-export av ikonpaket med flera storlekar och valfri multi-size `.ico`.
+- Skapade GitHub-repo och pushade `main` till `Codejon/ImageResizer`.
+- Lade till drag-and-drop for bildinlasning i forhandsvisningsytan.
 
 ## Nasta kandidater
 

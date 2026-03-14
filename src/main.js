@@ -21,6 +21,21 @@ function createWindow() {
   mainWindow.loadFile(path.join(__dirname, 'renderer', 'index.html'));
 }
 
+async function buildImageInfo(filePath) {
+  const image = sharp(filePath);
+  const metadata = await image.metadata();
+  const stats = await fs.stat(filePath);
+
+  return {
+    filePath,
+    fileName: path.basename(filePath),
+    width: metadata.width,
+    height: metadata.height,
+    format: metadata.format,
+    sizeBytes: stats.size
+  };
+}
+
 function createResizeTransformer(sourcePath, width, height, fit = 'contain') {
   return sharp(sourcePath).resize({
     width,
@@ -67,19 +82,12 @@ app.whenReady().then(() => {
       return null;
     }
 
-    const filePath = result.filePaths[0];
-    const image = sharp(filePath);
-    const metadata = await image.metadata();
-    const stats = await fs.stat(filePath);
+    return buildImageInfo(result.filePaths[0]);
+  });
 
-    return {
-      filePath,
-      fileName: path.basename(filePath),
-      width: metadata.width,
-      height: metadata.height,
-      format: metadata.format,
-      sizeBytes: stats.size
-    };
+  ipcMain.handle('image:openPath', async (_event, payload) => {
+    const { filePath } = payload;
+    return buildImageInfo(filePath);
   });
 
   ipcMain.handle('dialog:saveImage', async (_event, payload) => {

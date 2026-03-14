@@ -1,5 +1,6 @@
 const state = {
-  selectedImage: null
+  selectedImage: null,
+  isDragging: false
 };
 
 const selectImageButton = document.getElementById('selectImageButton');
@@ -18,6 +19,8 @@ const iconSetSuffixInput = document.getElementById('iconSetSuffixInput');
 const includeIcoCheckbox = document.getElementById('includeIcoCheckbox');
 const previewImage = document.getElementById('previewImage');
 const previewPlaceholder = document.getElementById('previewPlaceholder');
+const dropZone = document.getElementById('dropZone');
+const dropOverlay = document.getElementById('dropOverlay');
 const statusText = document.getElementById('statusText');
 const saveIconButton = document.getElementById('saveIconButton');
 const saveIconSetButton = document.getElementById('saveIconSetButton');
@@ -25,6 +28,8 @@ const fileName = document.getElementById('fileName');
 const originalDimensions = document.getElementById('originalDimensions');
 const originalFormat = document.getElementById('originalFormat');
 const originalFileSize = document.getElementById('originalFileSize');
+
+const supportedExtensions = new Set(['png', 'jpg', 'jpeg', 'webp', 'gif', 'tiff', 'avif']);
 
 function formatBytes(bytes) {
   if (!bytes) {
@@ -42,6 +47,17 @@ function setStatus(message) {
   statusText.textContent = message;
 }
 
+function setDragState(isDragging) {
+  state.isDragging = isDragging;
+  dropZone.classList.toggle('drag-active', isDragging);
+  dropOverlay.setAttribute('aria-hidden', String(!isDragging));
+}
+
+function isSupportedImage(filePath) {
+  const extension = String(filePath.split('.').pop() || '').toLowerCase();
+  return supportedExtensions.has(extension);
+}
+
 function updateSelection(image) {
   state.selectedImage = image;
 
@@ -56,7 +72,7 @@ function updateSelection(image) {
     saveImageButton.disabled = true;
     saveIconButton.disabled = true;
     saveIconSetButton.disabled = true;
-    setStatus('Välj en bild för att börja.');
+    setStatus('Välj en bild eller släpp den i förhandsvisningen.');
     return;
   }
 
@@ -73,6 +89,24 @@ function updateSelection(image) {
   saveIconButton.disabled = false;
   saveIconSetButton.disabled = false;
   setStatus('Justerar du storleken kan du exportera direkt till en ny fil.');
+}
+
+async function loadImageFromPath(filePath) {
+  if (!isSupportedImage(filePath)) {
+    setStatus('Filtypen stöds inte för drag-and-drop.');
+    return;
+  }
+
+  try {
+    const image = await window.imageResizerApi.openImagePath(filePath);
+    if (image) {
+      updateSelection(image);
+      setStatus('Bild inläst via drag-and-drop.');
+    }
+  } catch (error) {
+    console.error(error);
+    setStatus('Kunde inte läsa den tappade bilden.');
+  }
 }
 
 async function handleOpenImage() {
@@ -182,6 +216,30 @@ async function handleSaveIconSet() {
   }
 }
 
+function handleDragOver(event) {
+  event.preventDefault();
+  setDragState(true);
+}
+
+function handleDragLeave(event) {
+  if (!dropZone.contains(event.relatedTarget)) {
+    setDragState(false);
+  }
+}
+
+async function handleDrop(event) {
+  event.preventDefault();
+  setDragState(false);
+
+  const file = event.dataTransfer?.files?.[0];
+  if (!file?.path) {
+    setStatus('Ingen fil hittades i drag-and-drop.');
+    return;
+  }
+
+  await loadImageFromPath(file.path);
+}
+
 document.querySelectorAll('.preset-button').forEach((button) => {
   if (button.classList.contains('icon-preset-button')) {
     return;
@@ -200,6 +258,13 @@ document.querySelectorAll('.icon-preset-button').forEach((button) => {
     iconSuffixInput.value = `-icon-${size}`;
   });
 });
+
+window.addEventListener('dragover', handleDragOver);
+window.addEventListener('drop', handleDrop);
+dropZone.addEventListener('dragenter', handleDragOver);
+dropZone.addEventListener('dragleave', handleDragLeave);
+dropZone.addEventListener('dragover', handleDragOver);
+dropZone.addEventListener('drop', handleDrop);
 
 selectImageButton.addEventListener('click', handleOpenImage);
 saveImageButton.addEventListener('click', handleSaveImage);

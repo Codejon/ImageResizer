@@ -6,7 +6,7 @@
 - [x] Initiera Git-repo
 - [ ] Verifiera att appen startar lokalt
 - [x] Skapa forsta commit
-- [ ] Koppla lokalt repo till GitHub-remote
+- [x] Koppla lokalt repo till GitHub-remote
 
 ## Funktioner
 
@@ -14,7 +14,7 @@
 - [ ] Lagga till fri skalning med lasning av proportioner
 - [ ] Spara presets i konfigurationsfil
 - [ ] Visa fler metadata for inlast bild
-- [ ] Stod for drag and drop
+- [x] Stod for drag and drop
 - [ ] Lagra senaste anvanda exportinstallningar
 - [x] Exportera flera ikonstorlekar i ett steg, inklusive multi-size `.ico`
 

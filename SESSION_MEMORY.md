@@ -23,6 +23,8 @@ Detta dokument samlar beslut och arbetskontext mellan sessioner.
 - Ikonexport ar ett separat flode i samma vy med standardstorlek 512x512 px.
 - Ikonexport stodjer aven `.ico` for Windows-appikoner.
 - Ikonpaket kan exporteras i flera storlekar till vald mapp och inkludera en samlad `.ico`.
+- Bild kan laddas via filval eller drag-and-drop i preview-ytan.
+- GitHub-remote ar `https://github.com/Codejon/ImageResizer`.
 
 ## Arbetsregler
 
