@@ -7,6 +7,8 @@ ImageResizer ar en fristaende Windows-applikation for att skala bilder upp eller
 - Ladda in en lokal bildfil
 - Ange ny bredd och/eller hojd i pixlar
 - Exportera till flera webbvanliga format
+- Skapa kvadratiska ikoner i flera storlekar, med standard 512x512
+- Exportera ikoner som PNG, ICO, WebP, JPG eller AVIF
 - Erbjuda presets for vanliga kanalformat som hero, social och thumbnails
 - Kunna paketeras som fristaende Windows-app
 

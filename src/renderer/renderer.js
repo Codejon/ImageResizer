@@ -9,9 +9,13 @@ const heightInput = document.getElementById('heightInput');
 const fitSelect = document.getElementById('fitSelect');
 const formatSelect = document.getElementById('formatSelect');
 const suffixInput = document.getElementById('suffixInput');
+const iconSizeInput = document.getElementById('iconSizeInput');
+const iconFormatSelect = document.getElementById('iconFormatSelect');
+const iconSuffixInput = document.getElementById('iconSuffixInput');
 const previewImage = document.getElementById('previewImage');
 const previewPlaceholder = document.getElementById('previewPlaceholder');
 const statusText = document.getElementById('statusText');
+const saveIconButton = document.getElementById('saveIconButton');
 const fileName = document.getElementById('fileName');
 const originalDimensions = document.getElementById('originalDimensions');
 const originalFormat = document.getElementById('originalFormat');
@@ -45,6 +49,7 @@ function updateSelection(image) {
     previewImage.style.display = 'none';
     previewPlaceholder.style.display = 'grid';
     saveImageButton.disabled = true;
+    saveIconButton.disabled = true;
     setStatus('Välj en bild för att börja.');
     return;
   }
@@ -59,6 +64,7 @@ function updateSelection(image) {
   widthInput.value = image.width;
   heightInput.value = image.height;
   saveImageButton.disabled = false;
+  saveIconButton.disabled = false;
   setStatus('Justerar du storleken kan du exportera direkt till en ny fil.');
 }
 
@@ -106,14 +112,58 @@ async function handleSaveImage() {
   }
 }
 
+async function handleSaveIcon() {
+  if (!state.selectedImage) {
+    return;
+  }
+
+  const iconSize = Number(iconSizeInput.value) || 512;
+  const payload = {
+    sourcePath: state.selectedImage.filePath,
+    iconSize,
+    outputFormat: iconFormatSelect.value,
+    suffix: iconSuffixInput.value || `-icon-${iconSize}`
+  };
+
+  try {
+    setStatus('Exporterar ikon...');
+    saveIconButton.disabled = true;
+
+    const result = await window.imageResizerApi.saveIcon(payload);
+    if (result) {
+      setStatus(`Ikon sparad: ${result.width} x ${result.height} (${String(result.format).toUpperCase()})`);
+    } else {
+      setStatus('Ikonexport avbröts.');
+    }
+  } catch (error) {
+    console.error(error);
+    setStatus('Ikonexport misslyckades.');
+  } finally {
+    saveIconButton.disabled = false;
+  }
+}
+
 document.querySelectorAll('.preset-button').forEach((button) => {
+  if (button.classList.contains('icon-preset-button')) {
+    return;
+  }
+
   button.addEventListener('click', () => {
     widthInput.value = button.dataset.width;
     heightInput.value = button.dataset.height;
   });
 });
 
+document.querySelectorAll('.icon-preset-button').forEach((button) => {
+  button.addEventListener('click', () => {
+    const size = button.dataset.size;
+    iconSizeInput.value = size;
+    iconSuffixInput.value = `-icon-${size}`;
+  });
+});
+
 selectImageButton.addEventListener('click', handleOpenImage);
 saveImageButton.addEventListener('click', handleSaveImage);
+saveIconButton.addEventListener('click', handleSaveIcon);
 
 updateSelection(null);

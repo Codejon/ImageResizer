@@ -107,6 +107,48 @@
 
           <button id="saveImageButton" class="primary-button" disabled>Exportera bild</button>
         </section>
+
+        <section class="panel controls-panel icon-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Ikon</p>
+              <h2>Skapa app- eller webbikon</h2>
+            </div>
+            <p class="status-text">Standard ar 512 x 512 px.</p>
+          </div>
+
+          <div class="controls-grid icon-grid">
+            <label>
+              Ikonstorlek (px)
+              <input id="iconSizeInput" type="number" min="16" step="16" value="512" />
+            </label>
+
+            <label>
+              Ikonformat
+              <select id="iconFormatSelect">
+                <option value="png">PNG</option>
+                <option value="ico">ICO</option>
+                <option value="webp">WebP</option>
+                <option value="jpg">JPG</option>
+                <option value="avif">AVIF</option>
+              </select>
+            </label>
+
+            <label class="suffix-field">
+              Ikon-suffix
+              <input id="iconSuffixInput" type="text" value="-icon-512" />
+            </label>
+          </div>
+
+          <div class="preset-row">
+            <button class="preset-button icon-preset-button" data-size="128">128 x 128</button>
+            <button class="preset-button icon-preset-button" data-size="256">256 x 256</button>
+            <button class="preset-button icon-preset-button" data-size="512">512 x 512</button>
+            <button class="preset-button icon-preset-button" data-size="1024">1024 x 1024</button>
+          </div>
+
+          <button id="saveIconButton" class="primary-button" disabled>Exportera ikon</button>
+        </section>
       </main>
     </div>
 

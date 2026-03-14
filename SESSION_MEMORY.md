@@ -20,6 +20,8 @@ Detta dokument samlar beslut och arbetskontext mellan sessioner.
 - Ingen webbapp. Applikationen ska vara lokal och korbar pa Windows.
 - Starta enkelt utan frontend-ramverk for att minska setup- och underhallsyta.
 - Fokus i forsta versionen ar en-bildsflode: valj bild -> ange storlek -> exportera.
+- Ikonexport ar ett separat flode i samma vy med standardstorlek 512x512 px.
+- Ikonexport stodjer aven `.ico` for Windows-appikoner.
 
 ## Arbetsregler
 

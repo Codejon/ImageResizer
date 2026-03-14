@@ -2,6 +2,7 @@ const { app, BrowserWindow, dialog, ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs/promises');
 const sharp = require('sharp');
+const pngToIco = require('png-to-ico');
 
 function createWindow() {
   const mainWindow = new BrowserWindow({
@@ -55,7 +56,8 @@ app.whenReady().then(() => {
       targetHeight,
       fit,
       outputFormat,
-      suffix
+      suffix,
+      background
     } = payload;
 
     const parsedPath = path.parse(sourcePath);
@@ -76,7 +78,8 @@ app.whenReady().then(() => {
       width: Number(targetWidth) || null,
       height: Number(targetHeight) || null,
       fit: fit || 'inside',
-      withoutEnlargement: false
+      withoutEnlargement: false,
+      background: background || { r: 255, g: 255, b: 255, alpha: 0 }
     });
 
     if (outputFormat === 'jpg') {
@@ -101,6 +104,63 @@ app.whenReady().then(() => {
     };
   });
 
+  ipcMain.handle('dialog:saveIcon', async (_event, payload) => {
+    const {
+      sourcePath,
+      iconSize,
+      outputFormat,
+      suffix
+    } = payload;
+
+    const parsedPath = path.parse(sourcePath);
+    const defaultFileName = `${parsedPath.name}${suffix}.${outputFormat}`;
+
+    const result = await dialog.showSaveDialog({
+      defaultPath: path.join(parsedPath.dir, defaultFileName),
+      filters: [
+        { name: outputFormat.toUpperCase(), extensions: [outputFormat] }
+      ]
+    });
+
+    if (result.canceled || !result.filePath) {
+      return null;
+    }
+
+    const size = Number(iconSize) || 512;
+    const transformer = sharp(sourcePath).resize({
+      width: size,
+      height: size,
+      fit: 'contain',
+      background: { r: 255, g: 255, b: 255, alpha: 0 },
+      withoutEnlargement: false
+    });
+
+    if (outputFormat === 'ico') {
+      const pngBuffer = await transformer.png().toBuffer();
+      const icoBuffer = await pngToIco(pngBuffer);
+      await fs.writeFile(result.filePath, icoBuffer);
+    } else if (outputFormat === 'jpg') {
+      await transformer.flatten({ background: '#ffffff' }).jpeg({ quality: 92 }).toFile(result.filePath);
+    } else if (outputFormat === 'png') {
+      await transformer.png().toFile(result.filePath);
+    } else if (outputFormat === 'webp') {
+      await transformer.webp({ quality: 92 }).toFile(result.filePath);
+    } else if (outputFormat === 'avif') {
+      await transformer.avif({ quality: 75 }).toFile(result.filePath);
+    } else {
+      await transformer.toFile(result.filePath);
+    }
+
+    const metadata = await sharp(result.filePath).metadata();
+
+    return {
+      filePath: result.filePath,
+      width: metadata.width || size,
+      height: metadata.height || size,
+      format: outputFormat === 'ico' ? 'ico' : metadata.format
+    };
+  });
+
   createWindow();
 
   app.on('activate', () => {
@@ -115,3 +175,4 @@ app.on('window-all-closed', () => {
     app.quit();
   }
 });
+

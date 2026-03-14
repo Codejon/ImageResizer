@@ -193,6 +193,10 @@ dd {
   gap: 22px;
 }
 
+.icon-panel {
+  margin-top: 0;
+}
+
 .panel-heading {
   display: flex;
   justify-content: space-between;
@@ -264,3 +268,4 @@ select {
     text-align: left;
   }
 }
+

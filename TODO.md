@@ -5,7 +5,7 @@
 - [x] Installera Node-beroenden
 - [x] Initiera Git-repo
 - [ ] Verifiera att appen startar lokalt
-- [ ] Skapa forsta commit
+- [x] Skapa forsta commit
 - [ ] Koppla lokalt repo till GitHub-remote
 
 ## Funktioner
@@ -16,6 +16,7 @@
 - [ ] Visa fler metadata for inlast bild
 - [ ] Stod for drag and drop
 - [ ] Lagra senaste anvanda exportinstallningar
+- [ ] Exportera flera ikonstorlekar i ett steg, inklusive multi-size `.ico`
 
 ## Kvalitet
 
@@ -23,3 +24,4 @@
 - [ ] Lagga till felhantering for ogiltiga filer
 - [ ] Lagga till ikon och branding for Windows-bygge
 - [ ] Lagga till CI for bygg och release
+

@@ -8,6 +8,8 @@
 - Lade till projektfiler for Git, GitHub och paketering.
 - Skapade minnes- och TODO-dokument for att kunna fortsatta mellan sessioner.
 - Installerade Node-beroenden och initierade lokalt Git-repo.
+- Lade till ikonexport med kvadratisk storlek och default 512x512.
+- Lade till riktig `.ico`-export for Windows-ikoner.
 
 ## Nasta kandidater
 
